@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <title>TE QUIERO MUCHO PAOLITA</title>
+</head>
+
+<body>
+    <audio id="background-music" src="music.mp3" autoplay loop>
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+    <div class="valentines-day">
+        <div class="envelope"></div>
+        <div class="heart"></div>
+        <div class="text">FELIZ <br>  MES PAOLITA</div>
+        <div class="front"></div>
+    </div>
+
+    <div id="card">
+        <div class="side one">
+            <i class="fas fa-heart"></i>
+        </div>
+        <div class="side two">
+            <h2>🌷🌷🌷</h2>
+            <p>Querida Paolita,</p>
+            <p>
+                En este día, quiero recordarte lo especial que eres. Cada sonrisa compartida, cada momento
+                juntos es un tesoro. Eres una persona maravillosa, te aprecio mucho paolita. Valoro cada instante
+                compartido. Gracias por estar conmigo. TE QUIERO 🫶
+            </p>
+            <p>
+                Te adoro
+            </p>
+            <p>
+                Con cariño,<br>
+                Yo
+            </p>
+        </div>
+    </div>
+
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js'></script>
+    <script src="assets/js/main.js"></script>
+    <script>
+        // 5. **CORRECCIÓN:** La reproducción automática (autoplay) con sonido es bloqueada.
+        // Definimos una función que inicia la música con el primer gesto del usuario.
+        function startMusic() {
+            var music = document.getElementById('background-music');
+            
+            // Intentar reproducir. Retorna una promesa.
+            music.play().then(() => {
+                // Éxito: La música comenzó. Removemos los listeners.
+                console.log("Música iniciada con el gesto del usuario.");
+                document.removeEventListener('click', startMusic);
+                document.removeEventListener('touchend', startMusic);
+            }).catch(e => {
+                // Falla: Si aún es bloqueado, a veces los navegadores lo permiten si está en silencio.
+                console.error("No se pudo iniciar la música. Intenta con un clic más claro:", e);
+            });
+        }
+
+        // Se agregan listeners a todo el documento. El primer 'click' o 'touchend' iniciará la música.
+        document.addEventListener('click', startMusic);
+        document.addEventListener('touchend', startMusic);
+    </script>
+</body>
+
+</html>
